@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" style="max-width:100%;height:auto" role="img">
+<title>Число прогнозов в каждом интервале</title>
+<rect width="1000" height="640" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="90" y="36" font-size="26" text-anchor="start" fill="#24324a">Число прогнозов в каждом интервале</text>
+<line x1="90" y1="70" x2="114" y2="70" stroke="#2563eb" stroke-width="4"/>
+<text x="124" y="76" font-size="18" text-anchor="start" fill="#24324a">Логистическая регрессия</text>
+<line x1="480" y1="70" x2="504" y2="70" stroke="#db6b26" stroke-width="4"/>
+<text x="514" y="76" font-size="18" text-anchor="start" fill="#24324a">Случайный лес</text>
+<line x1="90" y1="510.0" x2="890" y2="510.0" stroke="#dce3ed" />
+<text x="76" y="516.0" font-size="18" text-anchor="end" fill="#24324a">0</text>
+<line x1="90" y1="430.0" x2="890" y2="430.0" stroke="#dce3ed" />
+<text x="76" y="436.0" font-size="18" text-anchor="end" fill="#24324a">60</text>
+<line x1="90" y1="350.0" x2="890" y2="350.0" stroke="#dce3ed" />
+<text x="76" y="356.0" font-size="18" text-anchor="end" fill="#24324a">120</text>
+<line x1="90" y1="270.0" x2="890" y2="270.0" stroke="#dce3ed" />
+<text x="76" y="276.0" font-size="18" text-anchor="end" fill="#24324a">180</text>
+<line x1="90" y1="190.0" x2="890" y2="190.0" stroke="#dce3ed" />
+<text x="76" y="196.0" font-size="18" text-anchor="end" fill="#24324a">240</text>
+<line x1="90" y1="110.0" x2="890" y2="110.0" stroke="#dce3ed" />
+<text x="76" y="116.0" font-size="18" text-anchor="end" fill="#24324a">300</text>
+<text x="130.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.0–0.1</text>
+<rect x="102.80" y="124.67" width="25.20" height="385.33" fill="#2563eb"/>
+<text x="115.4" y="117.66666666666669" font-size="13" text-anchor="middle" fill="#24324a">289</text>
+<rect x="130.00" y="248.67" width="25.20" height="261.33" fill="#db6b26"/>
+<text x="142.6" y="241.66666666666669" font-size="13" text-anchor="middle" fill="#24324a">196</text>
+<text x="210.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.1–0.2</text>
+<rect x="182.80" y="464.67" width="25.20" height="45.33" fill="#2563eb"/>
+<text x="195.4" y="457.6666666666667" font-size="13" text-anchor="middle" fill="#24324a">34</text>
+<rect x="210.00" y="376.67" width="25.20" height="133.33" fill="#db6b26"/>
+<text x="222.6" y="369.66666666666663" font-size="13" text-anchor="middle" fill="#24324a">100</text>
+<text x="290.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.2–0.3</text>
+<rect x="262.80" y="484.67" width="25.20" height="25.33" fill="#2563eb"/>
+<text x="275.40000000000003" y="477.6666666666667" font-size="13" text-anchor="middle" fill="#24324a">19</text>
+<rect x="290.00" y="459.33" width="25.20" height="50.67" fill="#db6b26"/>
+<text x="302.6" y="452.3333333333333" font-size="13" text-anchor="middle" fill="#24324a">38</text>
+<text x="370.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.3–0.4</text>
+<rect x="342.80" y="498.00" width="25.20" height="12.00" fill="#2563eb"/>
+<text x="355.40000000000003" y="491.0" font-size="13" text-anchor="middle" fill="#24324a">9</text>
+<rect x="370.00" y="479.33" width="25.20" height="30.67" fill="#db6b26"/>
+<text x="382.6" y="472.3333333333333" font-size="13" text-anchor="middle" fill="#24324a">23</text>
+<text x="450.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.4–0.5</text>
+<rect x="422.80" y="494.00" width="25.20" height="16.00" fill="#2563eb"/>
+<text x="435.40000000000003" y="487.0" font-size="13" text-anchor="middle" fill="#24324a">12</text>
+<rect x="450.00" y="495.33" width="25.20" height="14.67" fill="#db6b26"/>
+<text x="462.6" y="488.3333333333333" font-size="13" text-anchor="middle" fill="#24324a">11</text>
+<text x="530.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.5–0.6</text>
+<rect x="502.80" y="499.33" width="25.20" height="10.67" fill="#2563eb"/>
+<text x="515.4" y="492.3333333333333" font-size="13" text-anchor="middle" fill="#24324a">8</text>
+<rect x="530.00" y="483.33" width="25.20" height="26.67" fill="#db6b26"/>
+<text x="542.6" y="476.3333333333333" font-size="13" text-anchor="middle" fill="#24324a">20</text>
+<text x="610.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.6–0.7</text>
+<rect x="582.80" y="491.33" width="25.20" height="18.67" fill="#2563eb"/>
+<text x="595.4" y="484.3333333333333" font-size="13" text-anchor="middle" fill="#24324a">14</text>
+<rect x="610.00" y="475.33" width="25.20" height="34.67" fill="#db6b26"/>
+<text x="622.6" y="468.3333333333333" font-size="13" text-anchor="middle" fill="#24324a">26</text>
+<text x="690.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.7–0.8</text>
+<rect x="662.80" y="488.67" width="25.20" height="21.33" fill="#2563eb"/>
+<text x="675.4" y="481.6666666666667" font-size="13" text-anchor="middle" fill="#24324a">16</text>
+<rect x="690.00" y="466.00" width="25.20" height="44.00" fill="#db6b26"/>
+<text x="702.6" y="459.0" font-size="13" text-anchor="middle" fill="#24324a">33</text>
+<text x="770.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.8–0.9</text>
+<rect x="742.80" y="460.67" width="25.20" height="49.33" fill="#2563eb"/>
+<text x="755.4" y="453.6666666666667" font-size="13" text-anchor="middle" fill="#24324a">37</text>
+<rect x="770.00" y="399.33" width="25.20" height="110.67" fill="#db6b26"/>
+<text x="782.6" y="392.3333333333333" font-size="13" text-anchor="middle" fill="#24324a">83</text>
+<text x="850.0" y="542" font-size="13" text-anchor="middle" fill="#24324a">0.9–1.0</text>
+<rect x="822.80" y="135.33" width="25.20" height="374.67" fill="#2563eb"/>
+<text x="835.4" y="128.33333333333331" font-size="13" text-anchor="middle" fill="#24324a">281</text>
+<rect x="850.00" y="258.00" width="25.20" height="252.00" fill="#db6b26"/>
+<text x="862.6" y="251.0" font-size="13" text-anchor="middle" fill="#24324a">189</text>
+<text x="490.0" y="588" font-size="18" text-anchor="middle" fill="#24324a">Интервал предсказанной вероятности</text>
+<text transform="translate(26,310.0) rotate(-90)" font-size="18" text-anchor="middle">Число изображений</text>
+<text x="90" y="624" font-size="15" text-anchor="start" fill="#24324a">Тестовая выборка: 719 изображений. P(чётная цифра).</text>
+</g></svg>
