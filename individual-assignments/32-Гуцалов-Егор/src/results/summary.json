@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "train_size": 426,
+  "test_size": 143,
+  "positive_class": "malignant",
+  "cv_folds": 5,
+  "selection_metric": "minimum mean validation log loss",
+  "best_C": 1.0,
+  "best_cv_log_loss_mean": 0.09040869910829606,
+  "best_cv_log_loss_std": 0.054676600079561946,
+  "versions": {
+    "python": "3.12.9",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.3"
+  }
+}
