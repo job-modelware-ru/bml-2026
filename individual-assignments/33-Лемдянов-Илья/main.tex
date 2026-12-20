@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm,bottom=19mm]{geometry}
+\usepackage{fontspec}
+\usepackage[english,russian]{babel}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setmainfont{DejaVuSerif}[
+  Extension=.ttf, UprightFont=*, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic
+]
+\setsansfont{DejaVuSans}[Extension=.ttf, UprightFont=*, BoldFont=*-Bold]
+\setmonofont{DejaVuSansMono.ttf}
+\definecolor{ink}{HTML}{163F54}
+\definecolor{accent}{HTML}{006D85}
+\newcommand{\courseName}{Основы машинного обучения}
+\newcommand{\studyTitle}{Влияние числа моделей в~AdaBoostClassifier}
+\hypersetup{pdftitle={\studyTitle}, pdfsubject={\courseName}}
+\addto\captionsrussian{\renewcommand{\refname}{\sffamily\color{ink}Источники}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{7pt}
+\setlength{\abovecaptionskip}{5pt}
+\linespread{1.08}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\sffamily\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\gain}[3]{\csname gain:#1:#2:#3\endcsname}
+\newcommand{\wins}[1]{\csname wins:#1:50:200\endcsname}
+\newcommand{\points}{\,п.\,п.}
+\newcommand{\bestsize}[1]{\csname best:#1\endcsname}
+\newcommand{\compactsize}[1]{\csname compact:#1\endcsname}
+\newcommand{\bestscore}[1]{\csname score:#1\endcsname\,\%}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{title}
+\clearpage
+\hypersetup{pageanchor=true}
+\input{results/validation_scores}
+
+{\small\sffamily\color{accent}\courseName \hfill Исследование ансамблей\par}
+{\color{accent}\hrule height 0.8pt}
+\vspace{8pt}
+{\fontsize{17}{21}\selectfont\sffamily\bfseries\color{ink}\studyTitle\par}
+
+Как меняется качество классификации, если увеличить ансамбль с одного дерева до двухсот? На двух наборах данных наибольший прирост дали первые деревья. Увеличение ансамбля с 50 до 200 деревьев добавило менее одного процентного пункта средней сбалансированной точности на валидации.
+
+\heading{Почему размер ансамбля влияет на качество}
+
+Дерево глубины 1 выбирает один признак и один порог. Такое правило может, например, отнести письмо к спаму по частоте определённого символа. AdaBoost последовательно обучает деревья, повышая относительный вес примеров, которые очередное дерево классифицировало неверно. Итоговый класс определяется взвешенным голосованием~\cite{samme}. Новые деревья могут исправлять ошибки предыдущих, но выигрыш на обучении не гарантирует такого же выигрыша на новых объектах.
+
+\heading{Данные и схема эксперимента}
+
+\textbf{Spambase} содержит 4\,601 письмо, из них 1\,813 отмечены как спам. Для каждого письма известны 57 признаков, в том числе частоты слов и символов, а также длины последовательностей заглавных букв~\cite{spambase}.
+
+\textbf{Make Moons} позволяет увидеть, как меняется граница между классами. Каждый класс образует дугу на плоскости. К координатам 1\,200 точек добавлен гауссов шум со стандартным отклонением \(0{,}25\)~\cite{sklearn}.
+
+В scikit-learn 1.7.2 меняли только лимит числа деревьев \texttt{n\_estimators}. Глубина каждого дерева равна 1, темп обучения равен 1. Для генерации данных, перемешивания групп и обучения задали начальное значение генератора случайных чисел 42.
+
+Для кросс-валидации каждый набор разделили на пять частей (фолдов) с близкими долями классов. Объекты с одинаковыми признаками объединили в группы, чтобы их копии не могли одновременно участвовать в обучении и проверке. Для всех семи лимитов использовали одни и те же фолды. По очереди каждый фолд служил валидационным, остальные четыре~--- обучающими. В \fullFits{} из \totalFits{} случаев ансамбль достиг заданного лимита.
+
+\textbf{Сбалансированная точность} равна среднему двух долей верных ответов, вычисленных отдельно для каждого класса. Поэтому при фильтрации почты распознавание спама и обычных писем имеет одинаковый вес.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\linewidth]{results/quality.pdf}
+  \small
+  \caption{Средние оценки по пяти фолдам. Отрезки показывают разброс на валидации (\(\pm 1\) стандартное отклонение). Шкала числа деревьев логарифмическая.}
+  \label{fig:quality}
+\end{figure}
+
+\clearpage
+{\Large\sffamily\bfseries\color{ink}Результаты эксперимента\par}
+
+При переходе от 1 к 10 деревьям средняя сбалансированная точность на валидации выросла на \textbf{\gain{Spambase}{1}{10}\points{}} для Spambase и на \textbf{\gain{Make Moons}{1}{10}\points{}} для Make Moons (рис.~\ref{fig:quality}).
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \caption{Сбалансированная точность, \%. Среднее \(\pm\) стандартное отклонение по фолдам.}
+  \label{tab:scores}
+  \vspace{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \input{results/quality_table}
+\end{table}
+
+\heading{Что дают дополнительные 150 деревьев}
+
+На каждом фолде сравнили оценки ансамблей из 50 и 200 деревьев. Средний прирост оказался почти одинаковым (табл.~\ref{tab:scores}). На \textbf{Spambase} он составил \gain{Spambase}{50}{200}\points{}, причём больший ансамбль выиграл на \wins{Spambase} из 5 фолдов. На \textbf{Make Moons} прирост составил \gain{Make Moons}{50}{200}\points{}, а улучшение наблюдалось на \wins{Make Moons} из 5 фолдов. Все разности вычислены до округления.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\linewidth]{results/decision_maps.pdf}
+  \small
+  \caption{Make Moons, первый фолд. Фон показывает прогноз, маркеры~--- истинный класс.}
+  \label{fig:decision}
+\end{figure}
+
+На рис.~\ref{fig:decision} одно дерево делит плоскость горизонтальной прямой. Уже при 25 деревьях граница огибает концы дуг. При 200 деревьях появляются более мелкие ступени, а в зоне перекрытия классов сохраняются ошибки.
+
+\heading{Вывод}
+
+На Spambase лучшая средняя оценка на валидации составила \textbf{\bestscore{Spambase}} при \bestsize{Spambase} деревьях, на Make Moons~--- \textbf{\bestscore{Make Moons}} при \bestsize{Make Moons} деревьях.
+
+Если допустимо отставание до одного процентного пункта от максимума, на Spambase достаточно \textbf{\compactsize{Spambase} деревьев}, на Make Moons~--- \textbf{\compactsize{Make Moons}}. Это наименьшие из проверенных размеров, удовлетворяющие такому условию на выбранных разбиениях.
+
+\begingroup
+\footnotesize
+\begin{thebibliography}{9}
+  \setlength{\itemsep}{1pt}
+  \setlength{\parskip}{0pt}
+  \bibitem{samme} Zhu J., Zou H., Rosset S., Hastie T. \href{https://doi.org/10.4310/SII.2009.v2.n3.a8}{Multi-class AdaBoost}. \emph{Statistics and Its Interface}, 2009, 2(3), 349--360.
+  \bibitem{spambase} Hopkins M., Reeber E., Forman G., Suermondt J. \href{https://doi.org/10.24432/C53G6X}{Spambase}. UCI Machine Learning Repository, 1999.
+  \bibitem{sklearn} Документация scikit-learn 1.7.2.
+  \href{https://scikit-learn.org/1.7/modules/generated/sklearn.ensemble.AdaBoostClassifier.html}{AdaBoostClassifier},
+  \href{https://scikit-learn.org/1.7/modules/generated/sklearn.datasets.make_moons.html}{make\_moons}.
+\end{thebibliography}
+\endgroup
+\end{document}
